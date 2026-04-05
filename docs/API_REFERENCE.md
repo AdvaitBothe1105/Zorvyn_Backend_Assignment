@@ -45,6 +45,39 @@ The API uses three roles:
 - `analyst`: can read financial records and summaries.
 - `admin`: can manage users and create/update/delete records.
 
+## Routes Overview
+
+| HTTP Method | Route | Auth | Role(s) | Description |
+|---|---|---|---|---|
+| **HEALTH** | | | | |
+| GET | `/api/health` | No | Public | Health check endpoint |
+| **AUTH** | | | | |
+| POST | `/api/auth/login` | No | Public | Login with email & password |
+| POST | `/api/auth/logout` | Yes | Any | Logout and revoke session |
+| GET | `/api/auth/me` | Yes | Any | Get current user |
+| **USERS** | | | | |
+| GET | `/api/users` | Yes | Admin | List all users |
+| POST | `/api/users` | Yes | Admin | Create new user |
+| GET | `/api/users/[id]` | Yes | Admin | Get single user |
+| PATCH | `/api/users/[id]` | Yes | Admin | Update user (email, name, password, role, status) |
+| DELETE | `/api/users/[id]` | Yes | Admin | Soft-deactivate user & revoke sessions |
+| GET | `/api/users/roles` | Yes | Admin | Get role metadata |
+| **FINANCIAL RECORDS** | | | | |
+| GET | `/api/financial/records` | Yes | Analyst, Admin | List records with pagination & filters |
+| POST | `/api/financial/records` | Yes | Admin | Create financial record |
+| GET | `/api/financial/records/[id]` | Yes | Analyst, Admin | Get single record |
+| PATCH | `/api/financial/records/[id]` | Yes | Admin | Update record (amount, type, category, date, notes, userId) |
+| DELETE | `/api/financial/records/[id]` | Yes | Admin | Soft-delete record |
+| **SUMMARIES** | | | | |
+| GET | `/api/financial/summaries` | Yes | Any | Get aggregated summaries (income, expense, balance, trends, categories) |
+
+**Key Notes:**
+- **Auth Required**: Routes marked "Yes" check authentication via session cookie.
+- **Viewer Access**: Limited to summaries for own data; cannot access records.
+- **Analyst Access**: Can read records and summaries; cannot modify.
+- **Admin Access**: Full CRUD + user management.
+- **Soft Deletes**: DELETE operations set `deletedAt` timestamp, preserving audit history.
+
 ## Health
 
 ### `GET /api/health`

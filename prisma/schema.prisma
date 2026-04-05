@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  viewer
+  analyst
+  admin
+}
+
+enum UserStatus {
+  active
+  inactive
+}
+
+enum RecordType {
+  income
+  expense
+}
+
+model User {
+  id           String           @id @default(cuid())
+  email        String           @unique
+  fullName     String
+  passwordHash String
+  role         UserRole         @default(viewer)
+  status       UserStatus       @default(active)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  sessions     Session[]
+  records      FinancialRecord[]
+  auditLogs    AuditLog[]       @relation("AuditLogActor")
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model FinancialRecord {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount      Decimal
+  type        RecordType
+  category    String
+  date        DateTime
+  notes       String?
+  createdById String?
+  updatedById String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  deletedAt   DateTime?
+  auditLogs   AuditLog[]  @relation("AuditLogRecord")
+
+  @@index([userId])
+  @@index([type])
+  @@index([category])
+  @@index([date])
+  @@index([deletedAt])
+}
+
+model AuditLog {
+  id           String           @id @default(cuid())
+  action       String
+  resourceType String
+  resourceId   String?
+  metadata     Json?
+  actorUserId  String?
+  actor        User?            @relation("AuditLogActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  recordId     String?
+  record       FinancialRecord?  @relation("AuditLogRecord", fields: [recordId], references: [id], onDelete: SetNull)
+  createdAt    DateTime         @default(now())
+
+  @@index([actorUserId])
+  @@index([resourceType])
+  @@index([createdAt])
+}

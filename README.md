@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zorvyn Finance Backend
 
-## Getting Started
+This project is a finance backend built with Next.js Route Handlers, Prisma, SQLite, Zod, and cookie-based session auth.
 
-First, run the development server:
+## Overview
+
+The backend provides:
+
+- User creation, role assignment, and active/inactive status.
+- Authenticated login, logout, and current-user lookup.
+- Financial record CRUD with filtering and soft delete.
+- Dashboard summaries for income, expense, net balance, category totals, monthly trend, and recent activity.
+- Role-based access control for viewer, analyst, and admin users.
+- Audit logging for record mutations.
+
+## API Documentation
+
+The full API reference is in [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
+
+It includes:
+
+- Authentication flow.
+- Every API endpoint.
+- Request and response shapes.
+- Status codes and error format.
+- Deployment notes.
+
+## Seed users
+
+After seeding, these demo accounts are available:
+
+- `admin@zorvyn.local` / `Admin123!`
+- `analyst@zorvyn.local` / `Analyst123!`
+- `viewer@zorvyn.local` / `Viewer123!`
+
+## Local Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Generate the Prisma client:
+
+```bash
+npm run prisma:generate
+```
+
+3. Push the schema to the SQLite database:
+
+```bash
+npm run db:push
+```
+
+4. Seed demo data:
+
+```bash
+npm run db:seed
+```
+
+5. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The project uses a local SQLite database and a session secret defined in `.env`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `DATABASE_URL="file:./dev.db"`
+- `AUTH_SECRET="replace-with-a-long-random-string-for-local-development"`
 
-## Learn More
+## Final Deployment Checklist
 
-To learn more about Next.js, take a look at the following resources:
+1. Set production environment variables.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET="replace-with-a-long-random-string"
+NODE_ENV="production"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Generate the Prisma client.
 
-## Deploy on Vercel
+```bash
+npm run prisma:generate
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Apply the schema to the database.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run db:push
+```
+
+4. Seed only if you want demo users and sample records.
+
+```bash
+npm run db:seed
+```
+
+5. Run the production build.
+
+```bash
+npm run build
+```
+
+6. Start the production server.
+
+```bash
+npm run start
+```
+
+## Backend Notes
+
+- Viewer accounts can access summaries for their own data.
+- Analysts can read records and summaries.
+- Admins can manage users and create, update, or delete records.
+- Deletions are soft deletes so audit history remains intact.
+- Prisma logs queries in development, so terminal output will include database activity during local runs.

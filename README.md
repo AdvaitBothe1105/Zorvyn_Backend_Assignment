@@ -1,123 +1,219 @@
-﻿# Zorvyn Finance Backend
+# 🚀 Zorvyn Finance Backend
 
-Zorvyn is a finance management backend and dashboard built with Next.js Route Handlers, Prisma, SQLite, Zod, and cookie-based session authentication.
+Zorvyn is a **finance management backend + dashboard system** built using modern full-stack tooling. It focuses on **secure authentication**, **role-based access control**, and **structured financial data management**.
 
-It is designed to demonstrate:
+Designed as a production-style backend architecture, it demonstrates clean API design, validation, and scalable patterns.
 
-- authenticated login and logout
-- role-based access control for viewer, analyst, and admin users
-- financial record CRUD with filtering and soft delete support
-- user administration for admins
-- dashboard summaries and analytics
-- structured validation, error responses, and audit logging
+---
 
-## Screenshots
+## ✨ Tech Stack
 
-These screenshots are included in the [public](public) folder and show the main flows of the app.
+* **Framework:** Next.js (Route Handlers)
+* **Database ORM:** Prisma
+* **Database:** SQLite (dev-focused)
+* **Validation:** Zod
+* **Authentication:** Cookie-based sessions
+* **Language:** TypeScript
 
-### Public and auth flow
+---
+
+## 🔐 Core Features
+
+### Authentication & Security
+
+* Secure login/logout flow
+* Cookie-based session management
+* Role-based access control (RBAC)
+
+### Roles Supported
+
+* **Viewer** → Read-only summaries
+* **Analyst** → Read records + analytics
+* **Admin** → Full control (users + records)
+
+### Financial System
+
+* Full CRUD operations
+* Advanced filtering
+* Soft delete (audit-safe)
+* Categorized transactions
+
+### Admin Capabilities
+
+* User management (create, activate/deactivate)
+* Role assignment
+* Record oversight
+
+### Analytics Dashboard
+
+* Income vs Expense breakdown
+* Net balance tracking
+* Monthly trends
+* Category-level aggregation
+* Recent activity feed
+
+### Engineering Practices
+
+* Structured validation with Zod
+* Consistent API response formats
+* Audit logging for all mutations
+* Clean separation of concerns
+
+---
+
+## 📸 Screenshots
+
+These screenshots are included in the `public` folder.
+
+### Public and Auth Flow
 
 ![Home screen](public/home.png)
 ![Login screen](public/login.png)
 
-### Dashboard and records
+### Dashboard and Records
 
 ![Admin dashboard](public/admin_dashboard.png)
 ![Financial records](public/finance_records.png)
 ![Admin records management](public/admin_records.png)
 
-### User management
+### User Management
 
 ![Users section](public/users.png)
 
-## API Documentation
+---
 
-The full API reference is in [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
+## 📚 Documentation
 
-It includes:
+### API Reference
 
-- authentication flow
-- every API endpoint
-- request and response shapes
-- status codes and error format
-- deployment notes
+Detailed API documentation available at:
 
-## Backend Guide
+```
+docs/API_REFERENCE.md
+```
 
-The authorization and validation design is documented in [AUTHORIZATION_GUIDE.md](AUTHORIZATION_GUIDE.md).
+Includes:
 
-## Seed Users
+* Authentication flow
+* Endpoint definitions
+* Request/response schemas
+* Error handling
+* Deployment notes
 
-After seeding, the following demo accounts are available:
+---
 
-- admin@zorvyn.local / Admin123!
-- analyst@zorvyn.local / Analyst123!
-- viewer@zorvyn.local / Viewer123!
+### Authorization Design
 
-## Local Setup
+```
+AUTHORIZATION_GUIDE.md
+```
 
-1. Install dependencies.
+Covers:
+
+* RBAC logic
+* Permission boundaries
+* Middleware patterns
+
+---
+
+## 👤 Demo Accounts
+
+After running the seed script:
+
+| Role    | Email                                               | Password    |
+| ------- | --------------------------------------------------- | ----------- |
+| Admin   | [admin@zorvyn.local](mailto:admin@zorvyn.local)     | Admin123!   |
+| Analyst | [analyst@zorvyn.local](mailto:analyst@zorvyn.local) | Analyst123! |
+| Viewer  | [viewer@zorvyn.local](mailto:viewer@zorvyn.local)   | Viewer123!  |
+
+---
+
+## ⚙️ Local Setup
+
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-2. Generate the Prisma client.
+### 2. Generate Prisma Client
 
 ```bash
 npm run prisma:generate
 ```
 
-3. Push the schema to the SQLite database.
+### 3. Sync Database Schema
 
 ```bash
 npm run db:push
 ```
 
-4. Seed demo data, if you want the sample users and records.
+### 4. Seed Demo Data (optional)
 
 ```bash
 npm run db:seed
 ```
 
-5. Start the development server.
+### 5. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-## Environment Variables
+---
 
-Create a `.env` file with the following values:
+## 🔑 Environment Variables
 
-```bash
+Create a `.env` file:
+
+```env
 DATABASE_URL="file:./dev.db"
-AUTH_SECRET="replace-with-a-long-random-string-for-local-development"
+AUTH_SECRET="your-secure-random-string"
 ```
 
-## Build And Run
+---
 
-To verify the project locally before submission or deployment:
+## 🏗️ Build & Run (Production Check)
 
 ```bash
 npm run build
 npm run start
 ```
 
-## What The Backend Covers
+---
 
-- User creation, role assignment, and active/inactive status.
-- Authenticated login, logout, and current-user lookup.
-- Financial record CRUD with filtering and soft delete.
-- Dashboard summaries for income, expense, net balance, category totals, monthly trends, and recent activity.
-- Role-based access control for viewer, analyst, and admin users.
-- Audit logging for record mutations.
+## 🧠 Backend Capabilities Overview
 
-## Notes For Reviewers
+* User lifecycle management (create, activate, deactivate)
+* Role-based authorization enforcement
+* Secure authentication sessions
+* Financial records with filtering + soft deletion
+* Aggregated analytics and dashboard summaries
+* Audit trail for all critical operations
 
-- Viewer accounts can access summaries for their own data.
-- Analysts can read records and summaries.
-- Admins can manage users and create, update, or delete records.
-- Deletions are soft deletes so audit history remains intact.
-- Prisma logs queries in development, so terminal output will include database activity during local runs.
-- SQLite is used for local execution and assignment submission; it is not intended as a production-hosted database setup.
+---
+
+## 📌 Reviewer Notes
+
+* Viewer → Access to own summaries only
+* Analyst → Read-only access to all records + analytics
+* Admin → Full system control
+
+Additional Notes:
+
+* Soft deletes ensure **auditability**
+* Prisma logs queries in development mode
+* SQLite is used for **local/demo purposes only**, not production
+
+---
+
+## 💡 Design Philosophy
+
+Zorvyn is structured to reflect:
+
+* Real-world backend architecture
+* Scalable RBAC implementation
+* Clean API layering
+* Maintainable and testable code patterns
+
+---
